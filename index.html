@@ -12,81 +12,89 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a href="#top" class="brand" id="brand"></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#elsewhere">Elsewhere</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <!-- Top section: embossed name on sand -->
-  <section class="hero" id="top">
+  <!-- Top: embossed name on sand -->
+  <header class="hero" id="top">
     <p class="small-caps" id="hero-label"></p>
     <h1 class="emboss" id="name"></h1>
     <p class="tagline" id="tagline"></p>
+    <a href="#about" class="enter small-caps">Come in <span aria-hidden="true">→</span></a>
     <p class="small-caps hero-foot" id="location"></p>
-  </section>
+  </header>
 
-  <main>
-    <!-- 01 About: welcome text on the left, framed headshot on the right -->
-    <section class="spread" id="about">
-      <div class="welcome">
-        <h2 class="section-title">Welcome</h2>
-        <div id="about-text"></div>
-        <ul class="tags" id="tags"></ul>
+  <!-- Tabs: each one opens its own page underneath -->
+  <nav class="tabs" id="tabs" aria-label="Pages">
+    <div class="tabs-inner">
+      <a href="#about" data-page="about"><span>01</span>About</a>
+      <a href="#work" data-page="work"><span>02</span>Work</a>
+      <a href="#projects" data-page="projects"><span>03</span>Projects</a>
+      <a href="#elsewhere" data-page="elsewhere"><span>04</span>Elsewhere</a>
+      <a href="#contact" data-page="contact"><span>05</span>Contact</a>
+      <span class="tab-indicator" aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- 01 About -->
+    <section class="page" data-page="about">
+      <div class="spread">
+        <div class="welcome">
+          <p class="kicker"><span>01</span> About</p>
+          <h2 class="section-title">Welcome</h2>
+          <div id="about-text"></div>
+          <ul class="tags" id="tags"></ul>
+        </div>
+        <figure class="frame">
+          <img id="photo" src="images/headshot.jpg" alt="" width="720" height="900">
+        </figure>
       </div>
-      <figure class="frame">
-        <img id="photo" src="images/headshot.jpg" alt="" width="720" height="900">
-      </figure>
-    </section>
-
-    <!-- 02 In the water -->
-    <section class="band" id="highlights">
-      <div class="wrap">
-        <p class="kicker"><span>02</span> In the water</p>
-        <div class="stats" id="stats"></div>
+      <div class="band">
+        <div class="wrap">
+          <p class="kicker">In the water</p>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+      <div class="wrap section lists">
+        <div>
+          <p class="kicker">Skills</p>
+          <p class="slash-list" id="skills"></p>
+        </div>
+        <div>
+          <p class="kicker">Off the clock</p>
+          <p class="slash-list" id="interests"></p>
+        </div>
       </div>
     </section>
 
-    <!-- 03 Work: one block per project, with the pieces of work under it -->
-    <section class="wrap section" id="work">
-      <p class="kicker"><span>03</span> Work</p>
-      <h2 class="display">Selected work</h2>
-      <div id="work-list"></div>
-    </section>
-
-    <!-- 04 Projects: school projects as case studies -->
-    <section class="wrap section" id="projects">
-      <p class="kicker"><span>04</span> Projects</p>
-      <h2 class="display">Project work I've done</h2>
-      <div id="project-list"></div>
-    </section>
-
-    <!-- 05 Elsewhere: smaller roles -->
-    <section class="wrap section" id="elsewhere">
-      <p class="kicker"><span>05</span> Elsewhere</p>
-      <h2 class="display">In the pool and on the board</h2>
-      <div class="columns" id="elsewhere-list"></div>
-    </section>
-
-    <section class="wrap section lists">
-      <div>
-        <p class="kicker">Skills</p>
-        <p class="slash-list" id="skills"></p>
+    <!-- 02 Work: one dropdown per role, with the pieces of work under it -->
+    <section class="page" data-page="work">
+      <div class="wrap section">
+        <p class="kicker"><span>02</span> Work</p>
+        <h2 class="display">Selected work</h2>
+        <div id="work-list"></div>
       </div>
-      <div>
-        <p class="kicker">Off the clock</p>
-        <p class="slash-list" id="interests"></p>
+    </section>
+
+    <!-- 03 Projects: school projects as case studies -->
+    <section class="page" data-page="projects">
+      <div class="wrap section">
+        <p class="kicker"><span>03</span> Projects</p>
+        <h2 class="display">Project work I've done</h2>
+        <div id="project-list"></div>
+      </div>
+    </section>
+
+    <!-- 04 Elsewhere: smaller roles -->
+    <section class="page" data-page="elsewhere">
+      <div class="wrap section">
+        <p class="kicker"><span>04</span> Elsewhere</p>
+        <h2 class="display">In the pool and on the board</h2>
+        <div class="columns" id="elsewhere-list"></div>
       </div>
     </section>
 
     <!-- 05 Contact -->
-    <section class="contact" id="contact">
-      <p class="kicker"><span>06</span> Contact</p>
+    <section class="page contact" data-page="contact">
+      <p class="kicker"><span>05</span> Contact</p>
       <h2 class="display">Let's connect.</h2>
       <p class="contact-blurb" id="contact-blurb"></p>
       <div class="contact-links">
@@ -94,14 +102,18 @@
         <a class="btn" id="linkedin-link" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
+
+    <!-- The wave that washes over the page when you switch tabs -->
+    <div class="tide" id="tide" aria-hidden="true"><div class="tide-crest"></div></div>
   </main>
 
   <footer class="footer">
     <span id="footer"></span>
-    <a href="#top" class="small-caps">Back to top ↑</a>
+    <button type="button" class="small-caps to-top" id="to-top">Back to top ↑</button>
   </footer>
 
   <script src="content.js"></script>
   <script src="render.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

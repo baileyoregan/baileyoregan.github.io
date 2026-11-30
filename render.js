@@ -10,7 +10,6 @@
   const pad = (i) => String(i + 1).padStart(2, "0");
 
   document.title = SITE.name;
-  $("brand").textContent = SITE.name;
   $("hero-label").textContent = SITE.heroLabel;
   typeName($("name"), SITE.name);
   $("tagline").textContent = SITE.tagline;

@@ -8,7 +8,8 @@ Live at https://baileyoregan.com (hosted free on GitHub Pages).
 |------|--------------|
 | `content.js` | **All the words on the site.** Edit this to change the text. |
 | `render.js` | Puts the text from content.js onto the page. You usually won't need to touch it. |
-| `index.html` | The page structure. |
+| `nav.js` | Switches pages when you click a sidebar tab (with the wave transition). |
+| `index.html` | The page structure. Each sidebar tab is a `<section class="page">`. |
 | `style.css` | Colors, fonts, layout. |
 | `CNAME` | Tells GitHub Pages to serve the site at baileyoregan.com. Don't delete it. |
 
