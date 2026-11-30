@@ -28,6 +28,7 @@ const SITE = {
     { value: "NCAA", label: "Championships qualifier on a national runner-up team" },
     { value: "Team Canada", label: "Pan Am Games and World Championships open water swimmer" },
     { value: "All-American", label: "CSCAA Academic All-American and 2x ACC Honor Roll" },
+    { value: "ACC Board", label: "Nominated athlete rep on the ACC Swimming & Diving Advisory Group" },
   ],
 
   // ----------------------------------------------------------
@@ -91,6 +92,17 @@ const SITE = {
       pieces: [
         { title: "Development plans", text: "Built custom plans for mental resilience, conditioning, and skill growth, with parents and athletes on the same page.", image: "", link: "" },
         { title: "College recruiting", text: "Guided athletes through recruiting in swimming and 2+ other sports.", image: "", link: "" },
+      ],
+    },
+    {
+      title: "Coaching young swimmers",
+      org: "Stanford Swim Camp",
+      role: "Counselor",
+      when: "Summer 2025 · Palo Alto",
+      intro: "I coached 100+ campers a week, ages 9–16, across 3+ skill groups.",
+      pieces: [
+        { title: "Technique coaching", text: "Taught stroke technique and swimming fundamentals to each skill group.", image: "", link: "" },
+        { title: "Team culture", text: "Built a positive, inclusive environment where campers grew their confidence and teamwork.", image: "", link: "" },
       ],
     },
   ],
@@ -204,28 +216,6 @@ const SITE = {
           stats: [],
         },
       ],
-    },
-  ],
-
-  // Smaller roles, shown as a short list under the projects
-  elsewhere: [
-    {
-      role: "Division I Varsity Swimmer",
-      org: "Stanford Women's Swimming & Diving",
-      when: "Aug 2024 – Present",
-      summary: "I balance 20+ hours a week of training, racing, and travel with Stanford coursework. I qualified for the NCAA Championships and scored points toward our national runner-up finish.",
-    },
-    {
-      role: "Active Board Member",
-      org: "ACC Swimming & Diving Advisory Group",
-      when: "Sep 2026 – Present",
-      summary: "I was nominated to represent Stanford Women's Swimming & Diving. I review policy materials and give the athlete view on ACC and NCAA issues in monthly board meetings.",
-    },
-    {
-      role: "Counselor",
-      org: "Stanford Swim Camp",
-      when: "Summer 2025",
-      summary: "Coached 100+ campers a week, ages 9–16, across 3+ skill groups, building a positive, inclusive environment that grew their confidence and teamwork.",
     },
   ],
 

@@ -159,18 +159,6 @@
     $("project-list").append(block);
   });
 
-  SITE.elsewhere.forEach((l, i) => {
-    const col = el("article", "col");
-    col.append(
-      el("span", "num", pad(i)),
-      el("h3", null, l.role),
-      el("p", "org", l.org),
-      el("p", "small-caps", l.when),
-      el("p", null, l.summary)
-    );
-    $("elsewhere-list").append(col);
-  });
-
   $("skills").textContent = SITE.skills.join("  /  ");
   $("interests").textContent = SITE.interests.join("  /  ");
 
