@@ -75,7 +75,10 @@ const SITE = {
       intro: "I joined as a junior board member and became VP within 2 years. I lead marketing across 3+ channels.",
       pieces: [
         { title: "Youth Women's Leadership Summit", text: "Ran the 2025 campaign that brought in 150+ high school students.", image: "", link: "" },
-        { title: "Event design and social", text: "Design event materials and run our social media.", image: "", link: "" },
+        { title: "Executive Leadership Series", text: "Designed the promo for our Executive Leadership Series event with Jessica Herrin, CEO and founder of Stella & Dot.", image: "", link: "https://www.instagram.com/p/DeaaR_5D5-W/" },
+        { title: "2026 Tech Week launch", text: "Designed the announcement for SWIB's 2026 Tech Week.", image: "", link: "https://www.instagram.com/p/DXH3MXRj3aN/" },
+        { title: "New York City trek", text: "Made the recap post for our annual trek to New York City.", image: "", link: "https://www.instagram.com/p/DW4LQyOFHe5/" },
+        { title: "Event design and social", text: "Design event materials and run our social media.", image: "", link: "https://www.instagram.com/stanfordwomeninbusiness/" },
         { title: "Brand partnerships", text: "Coordinate merch partnerships with brands like Lululemon.", image: "", link: "" },
       ],
     },
