@@ -93,8 +93,16 @@
       fig.append(img);
       intro.append(fig);
     }
-    intro.append(el("p", "intro", project.summary));
+    const introText = el("div", "case-intro-text");
+    introText.append(el("p", "intro", project.summary));
+    if (project.made && project.made.length) {
+      const made = el("ul", "tags made");
+      project.made.forEach((m) => made.append(el("li", null, m)));
+      introText.append(el("p", "step-label", "What I made"), made);
+    }
+    intro.append(introText);
     body.append(intro);
+    if (project.quote) body.append(el("blockquote", "case-quote", "“" + project.quote + "”"));
 
     const steps = el("ol", "steps");
     project.steps.forEach((step, j) => {
@@ -126,6 +134,28 @@
       steps.append(li);
     });
     body.append(steps);
+
+    // A row of page thumbnails; each opens the full page in a new tab.
+    if (project.gallery && project.gallery.length) {
+      const gallery = el("div", "gallery");
+      if (project.galleryTitle) gallery.append(el("p", "step-label", project.galleryTitle));
+      const row = el("div", "gallery-row");
+      project.gallery.forEach((src, k) => {
+        const a = el("a", "gallery-page");
+        a.href = src;
+        a.target = "_blank";
+        a.rel = "noopener";
+        const img = el("img");
+        img.src = src;
+        img.alt = project.title + " page " + (k + 1);
+        img.loading = "lazy";
+        a.append(img);
+        row.append(a);
+      });
+      gallery.append(row);
+      body.append(gallery);
+    }
+
     block.append(head, body);
     $("project-list").append(block);
   });

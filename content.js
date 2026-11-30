@@ -102,6 +102,62 @@ const SITE = {
   // ----------------------------------------------------------
   projects: [
     {
+      title: "Purely Swirled",
+      tagline: "Frozen yogurt that supports how you feel",
+      context: "Design 170 · Stanford",
+      cover: "images/purely-swirled/logo.jpg",
+      summary: "A frozen yogurt brand for anyone who has had to choose between feeling good and enjoying something sweet. I came up with the idea, designed the logo, wrote and designed the brand's story pages, and wireframed its app.",
+      // Things you made for this project (shown as small labels)
+      made: ["Brand concept", "Logo", "Story pages", "App wireframe"],
+      quote: "Our bodies fuel joy.",
+      steps: [
+        {
+          label: "The story",
+          title: "A favorite, reconsidered",
+          text: "I've always loved frozen yogurt. But as a student-athlete, and after being diagnosed with PCOS, I noticed how much food affected my energy and recovery. Froyo started leaving me tired and inflamed.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "The tradeoff",
+          title: "It was never just about the food",
+          text: "Froyo meant going out with teammates after a long week. Giving it up meant giving up those moments too, because most options are built on refined sugar and additives.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "The question",
+          title: "Why can't a treat support both?",
+          text: "That one question became the brief for the whole brand.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "Research",
+          title: "Studying what goes in the cup",
+          text: "I researched how different sweeteners affect the body, gut health, inflammation, and the role whole foods play in how we feel day to day.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "The result",
+          title: "Purely Swirled",
+          text: "A froyo shop and product made with whole, intentional ingredients. No refined sugar and no inflammatory additives, but still the taste, the texture, and the ritual.",
+          image: "",
+          stats: [],
+        },
+      ],
+      // Pages shown as a row of thumbnails under the steps
+      galleryTitle: "Behind the Brand, Vol. 1",
+      gallery: [
+        "images/purely-swirled/cover.jpg",
+        "images/purely-swirled/story.jpg",
+        "images/purely-swirled/tradeoff.jpg",
+        "images/purely-swirled/research.jpg",
+        "images/purely-swirled/result.jpg",
+      ],
+    },
+    {
       title: "Women's Compass",
       tagline: "One place for young women to find the support they need",
       context: "Stanford project · with Temple Landry",
