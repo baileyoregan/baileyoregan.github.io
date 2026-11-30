@@ -137,7 +137,7 @@ const SITE = {
           label: "Business model",
           title: "Sponsors fund it, female athletes spread it",
           text: "Sponsor money is split: half runs the platform, half pays female college athletes through NIL deals to promote it. More reach brings more sponsors.",
-          image: "",
+          image: "images/womens-compass/model.jpg",
           stats: [],
         },
         {
