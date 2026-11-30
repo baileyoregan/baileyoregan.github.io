@@ -95,6 +95,62 @@ const SITE = {
     },
   ],
 
+  // ----------------------------------------------------------
+  //  PROJECTS: school projects shown as case studies.
+  //  Each one walks through "steps" of your thinking process.
+  //  A step can have an image, and a few big "stats".
+  // ----------------------------------------------------------
+  projects: [
+    {
+      title: "Women's Compass",
+      tagline: "One place for young women to find the support they need",
+      context: "Stanford project · with Temple Landry",
+      cover: "images/womens-compass/cover.jpg",
+      summary: "Girls quit sports in their teens far more than boys, even though great programs exist to help them. We set out to learn why those programs weren't reaching people.",
+      steps: [
+        {
+          label: "The problem",
+          title: "Girls are leaving sports",
+          text: "By age 14, girls drop out of sports at twice the rate of boys. The big reasons: little access, few role models, and worries about safety and body image.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "Research",
+          title: "The resources exist. People can't find them.",
+          text: "We surveyed 19 women. Almost half hadn't heard of any of five well-known women's groups.",
+          image: "",
+          stats: [
+            { value: "84%", label: "had struggled to find resources" },
+            { value: "89%", label: "wanted one central platform" },
+            { value: "74%", label: "wanted mentorship most" },
+          ],
+        },
+        {
+          label: "The idea",
+          title: "One website for every path",
+          text: "Women's Compass brings resources together for high school girls (14–18), organized by path: athletes, future athletes, finance, and STEM.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "Business model",
+          title: "Sponsors fund it, female athletes spread it",
+          text: "Sponsor money is split: half runs the platform, half pays female college athletes through NIL deals to promote it. More reach brings more sponsors.",
+          image: "",
+          stats: [],
+        },
+        {
+          label: "What's next",
+          title: "Launch, then an app",
+          text: "We planned a six-month path to launch for about $37,000, then a mobile app and more money for female NIL athletes.",
+          image: "",
+          stats: [],
+        },
+      ],
+    },
+  ],
+
   // Smaller roles, shown as a short list under the projects
   elsewhere: [
     {

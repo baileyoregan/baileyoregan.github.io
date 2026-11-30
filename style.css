@@ -200,7 +200,53 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400
 .piece-link { color: var(--sea); text-decoration: none; margin-top: 0.4rem; }
 .piece-link:hover { color: var(--ink); }
 
-/* ---------- 04 Elsewhere columns ---------- */
+/* ---------- 04 Projects: case studies ---------- */
+#project-list { border-bottom: 1px solid var(--taupe); }
+.case-tagline { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.2rem; color: var(--muted); }
+.case-intro { display: grid; gap: 1.5rem 3rem; align-items: center; margin-bottom: 3rem; }
+@media (min-width: 760px) { .case-intro { grid-template-columns: 12rem 1fr; } }
+.case-cover { max-width: 12rem; }
+.case-cover img { aspect-ratio: 1 / 1; object-fit: cover; }
+.case-intro .intro { margin: 0; font-size: 1.05rem; color: var(--ink); }
+.case-image {
+  background: var(--white); padding: 0.6rem; border: 1px solid var(--taupe);
+  box-shadow: 4px 8px 20px -12px rgba(80, 60, 40, 0.35);
+}
+.case-image img { width: 100%; height: auto; display: block; }
+
+/* Steps: a bubble for each point on the left, joined by a line */
+.steps { display: grid; gap: 2.5rem; }
+.step { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1.5rem; }
+.step:not(:last-child)::before {
+  content: ""; position: absolute; left: 1.5rem; top: 3rem; bottom: -2.5rem;
+  width: 1px; background: var(--oak); opacity: 0.55;
+}
+.bubble {
+  position: relative; z-index: 1;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--white); border: 1px solid var(--oak);
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.15rem; color: var(--oak);
+  box-shadow: 0 4px 12px -6px rgba(80, 60, 40, 0.35);
+}
+.step:first-child .bubble, .step:last-child .bubble { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+.step-label {
+  text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; font-weight: 400; color: var(--muted);
+  padding-top: 0.2rem;
+}
+.step-body { display: grid; gap: 0.5rem; max-width: 44rem; }
+.step-body h4 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; }
+.step-body > p { color: var(--muted); }
+.step-body .case-image { margin-top: 0.75rem; max-width: 32rem; }
+.step-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  border-top: 1px solid var(--taupe); margin-top: 0.5rem;
+}
+.step-stats div { display: grid; gap: 0.2rem; padding: 1rem 1rem 0.25rem 0; }
+.step-stats strong { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--sea); }
+.step-stats span { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+/* ---------- 05 Elsewhere columns ---------- */
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 3rem; }
 .col { border-top: 1px solid var(--ink); padding-top: 1.25rem; display: grid; align-content: start; gap: 0.35rem; }
 .col .num { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--oak); font-size: 1.3rem; }

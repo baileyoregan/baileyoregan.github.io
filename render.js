@@ -69,6 +69,67 @@
     $("work-list").append(block);
   });
 
+  // School projects: a dropdown per project that walks through each step.
+  SITE.projects.forEach((project, i) => {
+    const block = el("details", "project case");
+    const head = el("summary", "project-head");
+    const text = el("div", "project-title");
+    text.append(
+      el("p", "org", project.context),
+      el("h3", null, project.title),
+      el("p", "case-tagline", project.tagline)
+    );
+    const toggle = el("span", "toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    head.append(el("span", "num", pad(i)), text, toggle);
+
+    const body = el("div", "project-body");
+    const intro = el("div", "case-intro");
+    if (project.cover) {
+      const fig = el("figure", "case-image case-cover");
+      const img = el("img");
+      img.src = project.cover;
+      img.alt = project.title + " logo";
+      fig.append(img);
+      intro.append(fig);
+    }
+    intro.append(el("p", "intro", project.summary));
+    body.append(intro);
+
+    const steps = el("ol", "steps");
+    project.steps.forEach((step, j) => {
+      const li = el("li", "step");
+      // Each step is a bubble on a line that connects them all.
+      const bubble = el("span", "bubble", pad(j));
+      bubble.setAttribute("aria-hidden", "true");
+      const content = el("div", "step-body");
+      content.append(el("p", "step-label", step.label), el("h4", null, step.title), el("p", null, step.text));
+      if (step.stats && step.stats.length) {
+        const stats = el("div", "step-stats");
+        step.stats.forEach((s) => {
+          const d = el("div");
+          d.append(el("strong", null, s.value), el("span", null, s.label));
+          stats.append(d);
+        });
+        content.append(stats);
+      }
+      if (step.image) {
+        const fig = el("figure", "case-image");
+        const img = el("img");
+        img.src = step.image;
+        img.alt = step.title;
+        img.loading = "lazy";
+        fig.append(img);
+        content.append(fig);
+      }
+      li.append(bubble, content);
+      steps.append(li);
+    });
+    body.append(steps);
+    block.append(head, body);
+    $("project-list").append(block);
+  });
+
   SITE.elsewhere.forEach((l, i) => {
     const col = el("article", "col");
     col.append(
