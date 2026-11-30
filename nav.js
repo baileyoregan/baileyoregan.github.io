@@ -91,6 +91,9 @@
     if (t.dataset.page === current) { e.preventDefault(); scrollToTabs(); }
   }));
 
+  // The down arrow on the name page glides down to the tabs.
+  document.getElementById("scroll-down").addEventListener("click", () =>
+    window.scrollTo({ top: hero.offsetHeight, behavior: calm ? "auto" : "smooth" }));
   document.getElementById("to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }));
   window.addEventListener("hashchange", () => route(true));
   window.addEventListener("resize", moveIndicator);

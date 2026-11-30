@@ -351,15 +351,19 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400
 }
 .btn:hover { background: var(--ink); color: var(--linen); }
 
-/* "Come in →" on the home page */
-.enter {
-  text-decoration: none; color: var(--ink); margin-top: 0.5rem;
-  padding: 0.8rem 1.8rem; border: 1px solid var(--ink); border-radius: 999px;
-  transition: background 0.25s ease, color 0.25s ease;
+/* Down arrow on the name page: click to glide down */
+.scroll-down {
+  margin-top: 0.5rem; padding: 0.5rem;
+  display: grid; place-items: center; cursor: pointer;
+  background: transparent; border: 0; color: var(--ink);
+  animation: bob 2.4s ease-in-out infinite;
+  transition: color 0.25s ease;
 }
-.enter span { display: inline-block; transition: transform 0.3s ease; }
-.enter:hover { background: var(--ink); color: var(--sand); }
-.enter:hover span { transform: translateX(4px); }
+.scroll-down svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-down:hover { color: var(--oak); }
+.scroll-down:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; }
+@keyframes bob { 50% { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-down { animation: none; } }
 /* Footer under every page */
 .footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
