@@ -22,6 +22,18 @@ There's no build step: what's in this folder is exactly what gets published.
 
 To preview before publishing, just double-click `index.html` to open it in your browser.
 
+## Adding pictures or links to your work
+
+Each project in the `work` list in `content.js` has "pieces", and each piece has an
+`image` and a `link`:
+
+1. Put the picture in the `images` folder (e.g. `images/fanfare-website.jpg`).
+   JPG or PNG, around 1200px wide is plenty.
+2. In `content.js`, fill it in: `image: "images/fanfare-website.jpg"`.
+3. To link to the real thing, fill in `link: "https://..."`. A "View it →" link appears.
+
+Leave either one as `""` and that piece just shows the text.
+
 ## Publishing your changes
 
 In Terminal, from this folder:

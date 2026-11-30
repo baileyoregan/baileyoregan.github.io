@@ -14,12 +14,12 @@ const SITE = {
   // Small line at the bottom of the top section
   location: "Stanford University — Palo Alto, CA",
   // Short line under your name at the top of the page
-  tagline: "Design engineer, Division I swimmer, and mentor.",
+  tagline: "Designer, Division I swimmer, and mentor.",
   // Small labels shown under the tagline
-  tags: ["Stanford '28", "Design Engineering", "Canadian National Team"],
+  tags: ["Stanford '28", "Design", "Canadian National Team"],
 
   about: [
-    "I'm a Stanford student studying Design Engineering, with a focus on human behavior and multistakeholder research. I'm interested in how people make decisions and how to design things that work for everyone involved.",
+    "I'm a junior at Stanford studying Design, with a focus on human behavior and multistakeholder research. I'm interested in how people make decisions and how to design things that work for everyone involved.",
     "Most mornings start in the pool. I swim Division I for Stanford and have raced open water for Canada at the Pan American Games and the World Championships. Training at that level taught me discipline and resilience, and that's how I approach my work too.",
   ],
 
@@ -30,43 +30,75 @@ const SITE = {
     { value: "All-American", label: "CSCAA Academic All-American and 2x ACC Honor Roll" },
   ],
 
-  experience: [
+  // ----------------------------------------------------------
+  //  WORK: one block per project. Each project has a list of
+  //  "pieces" (the things you made or did).
+  //  For each piece you can optionally add:
+  //    image: "images/your-file.jpg"   (a picture of the work)
+  //    link:  "https://..."            (a link to see it live)
+  //  Leave them as "" if you don't have one yet.
+  // ----------------------------------------------------------
+  work: [
     {
+      title: "Taking an AI startup from concept to client-ready",
+      org: "Fanfare",
       role: "Chief of Staff",
-      org: "Fanfare (AI startup)",
-      where: "Palo Alto, CA",
-      when: "Jun 2026 – Aug 2026",
-      summary: "Owned the sales and marketing pipeline, from client outreach to the prospect database used to track leads. I built the startup's website and launched its Instagram, wrote executive-ready client briefs, and made product mockups for a high-profile sports organization. I also worked with the design team to turn client needs into product features, taking the business from concept to a client-ready offering.",
+      when: "Summer 2026 · Palo Alto",
+      intro: "I spent the summer on Fanfare's founding team, working across brand, sales, and product to get the company ready for its first clients.",
+      pieces: [
+        { title: "Company website", text: "Built Fanfare's website, the company's first public home.", image: "", link: "" },
+        { title: "Instagram launch", text: "Launched Fanfare's Instagram and set up its digital brand.", image: "", link: "" },
+        { title: "Product mockups", text: "Designed mockups for a high-profile sports organization that showed what the product could do before the model was client-ready.", image: "", link: "" },
+        { title: "Executive client briefs", text: "Analyzed data and wrote briefs so leadership walked into every client meeting prepared.", image: "", link: "" },
+        { title: "Sales pipeline", text: "Ran client outreach and built the prospect database the team used to track leads and follow-ups.", image: "", link: "" },
+        { title: "Client needs into features", text: "Worked with the design team to turn what clients asked for into product features.", image: "", link: "" },
+      ],
     },
     {
-      role: "MAP Wealth Management Fellow, Team Captain",
-      org: "Morgan Stanley",
-      where: "Remote",
-      when: "Oct 2025 – Dec 2025",
-      summary: "Chosen as 1 of 2 team captains out of 60 athlete fellows (about 3%). I led a team of 5 through a sports-league investment strategy case for Morgan Stanley Wealth Management. We sized the high-net-worth market at 41M clients and $86T in wealth, built an investment story around trends like $60B+ in media rights and athlete pay, and presented the risks and our data-backed answers live to a Morgan Stanley analyst.",
+      title: "Pitching a sports-league investment strategy",
+      org: "MAP x Morgan Stanley",
+      role: "Wealth Management Fellow, Team Captain",
+      when: "Fall 2025 · Remote",
+      intro: "I was 1 of 2 team captains chosen from 60 athlete fellows (about 3%). My team of 5 built an investment case for Morgan Stanley Wealth Management.",
+      pieces: [
+        { title: "Market sizing", text: "Sized the high-net-worth market at 41M clients and $86T in wealth.", image: "", link: "" },
+        { title: "Strategy breakdown", text: "Explained how a $250K-minimum strategy of 250–400 U.S. stocks works and who it's right for.", image: "", link: "" },
+        { title: "Investment story", text: "Pulled big trends like athlete pay, $60B+ in media rights, and sponsorship spending into one investment story.", image: "", link: "" },
+        { title: "Live pitch", text: "Laid out the risks and our data-backed answers, and presented them live to a Morgan Stanley analyst.", image: "", link: "" },
+      ],
     },
     {
-      role: "Mentor",
+      title: "Marketing Stanford's largest pre-professional club",
+      org: "Stanford Women in Business",
+      role: "Vice President of Marketing",
+      when: "2024 – Present · Stanford",
+      intro: "I joined as a junior board member and became VP within 2 years. I lead marketing across 3+ channels.",
+      pieces: [
+        { title: "Youth Women's Leadership Summit", text: "Ran the 2025 campaign that brought in 150+ high school students.", image: "", link: "" },
+        { title: "Event design and social", text: "Design event materials and run our social media.", image: "", link: "" },
+        { title: "Brand partnerships", text: "Coordinate merch partnerships with brands like Lululemon.", image: "", link: "" },
+      ],
+    },
+    {
+      title: "Mentoring young athletes",
       org: "Athlete to Athlete",
-      where: "Remote",
-      when: "Mar 2025 – Jun 2026",
-      summary: "Mentored 5–10 young athletes and their families with custom development plans for mental resilience, conditioning, and skill growth. I also guided athletes through college recruiting in swimming and 2+ other sports.",
-    },
-    {
-      role: "Counselor",
-      org: "Stanford Swim Camp",
-      where: "Palo Alto, CA",
-      when: "Jun 2025 – Jul 2025",
-      summary: "Coached 100+ campers a week, ages 9–16, across 3+ skill groups, building a positive, inclusive environment that grew their confidence and teamwork.",
+      role: "Mentor",
+      when: "2025 – 2026 · Remote",
+      intro: "I mentored 5–10 young athletes and their families over multi-month cycles.",
+      pieces: [
+        { title: "Development plans", text: "Built custom plans for mental resilience, conditioning, and skill growth, with parents and athletes on the same page.", image: "", link: "" },
+        { title: "College recruiting", text: "Guided athletes through recruiting in swimming and 2+ other sports.", image: "", link: "" },
+      ],
     },
   ],
 
-  leadership: [
+  // Smaller roles, shown as a short list under the projects
+  elsewhere: [
     {
-      role: "Vice President of Marketing",
-      org: "Stanford Women in Business",
-      when: "Oct 2024 – Present",
-      summary: "I lead marketing across 3+ channels for Stanford's largest pre-professional organization: event design, social media, and merch partnerships with brands like Lululemon. I ran the campaign for the 2025 Youth Women's Leadership Summit, which reached 150+ high school students, and went from junior board member to VP within 2 years.",
+      role: "Division I Varsity Swimmer",
+      org: "Stanford Women's Swimming & Diving",
+      when: "Aug 2024 – Present",
+      summary: "I balance 20+ hours a week of training, racing, and travel with Stanford coursework. I qualified for the NCAA Championships and scored points toward our national runner-up finish.",
     },
     {
       role: "Active Board Member",
@@ -75,10 +107,10 @@ const SITE = {
       summary: "I was nominated to represent Stanford Women's Swimming & Diving. I review policy materials and give the athlete view on ACC and NCAA issues in monthly board meetings.",
     },
     {
-      role: "Division I Varsity Swimmer",
-      org: "Stanford Women's Swimming & Diving",
-      when: "Aug 2024 – Present",
-      summary: "I balance 20+ hours a week of training, racing, and travel with Stanford coursework. I qualified for the NCAA Championships and scored points toward our national runner-up finish.",
+      role: "Counselor",
+      org: "Stanford Swim Camp",
+      when: "Summer 2025",
+      summary: "Coached 100+ campers a week, ages 9–16, across 3+ skill groups, building a positive, inclusive environment that grew their confidence and teamwork.",
     },
   ],
 

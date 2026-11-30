@@ -27,17 +27,49 @@
     $("stats").append(s);
   });
 
-  SITE.experience.forEach((job) => {
-    const row = el("article", "row");
-    const meta = el("div", "row-meta");
-    meta.append(el("span", "small-caps", job.when), el("span", "where", job.where));
-    const body = el("div", "row-body");
-    body.append(el("h3", null, job.role), el("p", "org", job.org), el("p", null, job.summary));
-    row.append(meta, body);
-    $("experience-list").append(row);
+  SITE.work.forEach((project, i) => {
+    // Each project is a dropdown: click the heading to show its pieces.
+    const block = el("details", "project");
+    const head = el("summary", "project-head");
+    const text = el("div", "project-title");
+    text.append(
+      el("p", "org", project.org),
+      el("h3", null, project.title),
+      el("p", "small-caps", project.role + " · " + project.when)
+    );
+    const toggle = el("span", "toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    head.append(el("span", "num", pad(i)), text, toggle);
+    const body = el("div", "project-body");
+    body.append(el("p", "intro", project.intro));
+    const pieces = el("ol", "pieces");
+    project.pieces.forEach((piece, j) => {
+      const card = el("li", "piece" + (piece.image ? " has-image" : ""));
+      if (piece.image) {
+        const fig = el("figure", "piece-image");
+        const img = el("img");
+        img.src = piece.image;
+        img.alt = piece.title;
+        img.loading = "lazy";
+        fig.append(img);
+        card.append(fig);
+      }
+      card.append(el("span", "piece-num", pad(j)), el("h4", null, piece.title), el("p", null, piece.text));
+      if (piece.link) {
+        const a = el("a", "piece-link small-caps", "View it →");
+        a.href = piece.link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        card.append(a);
+      }
+      pieces.append(card);
+    });
+    body.append(pieces);
+    block.append(head, body);
+    $("work-list").append(block);
   });
 
-  SITE.leadership.forEach((l, i) => {
+  SITE.elsewhere.forEach((l, i) => {
     const col = el("article", "col");
     col.append(
       el("span", "num", pad(i)),
@@ -46,7 +78,7 @@
       el("p", "small-caps", l.when),
       el("p", null, l.summary)
     );
-    $("leadership-list").append(col);
+    $("elsewhere-list").append(col);
   });
 
   $("skills").textContent = SITE.skills.join("  /  ");

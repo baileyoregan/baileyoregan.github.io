@@ -94,17 +94,10 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400
   grid-template-columns: 1fr;
 }
 @media (min-width: 900px) {
-  .spread { grid-template-columns: 13rem 1fr 17rem; gap: 4rem; align-items: start; }
+  .spread { grid-template-columns: 1fr 19rem; gap: 6rem; align-items: center; max-width: 62rem; }
+  .spread .frame { max-width: 19rem; }
 }
-.index ol { border-top: 1px solid var(--taupe); }
-.index li { border-bottom: 1px solid var(--taupe); }
-.index a {
-  display: flex; gap: 1rem; padding: 0.65rem 0; text-decoration: none;
-  font-size: 0.95rem; transition: padding 0.2s ease, color 0.2s ease;
-}
-.index a span { color: var(--oak); font-size: 0.8rem; padding-top: 0.15rem; }
-.index a:hover { padding-left: 0.4rem; color: var(--sea); }
-.welcome #about-text { display: grid; gap: 1.1rem; max-width: 34rem; }
+.welcome #about-text { display: grid; gap: 1.1rem; max-width: 36rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
 .tags li {
   border: 1px solid var(--taupe); padding: 0.35rem 0.9rem;
@@ -143,21 +136,71 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400
 .stat strong { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.1; }
 .stat span { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
 
-/* ---------- 03 Experience rows ---------- */
-.rows { border-top: 1px solid var(--taupe); }
-.row {
-  display: grid; gap: 0.5rem 3rem; padding: 2rem 0;
-  border-bottom: 1px solid var(--taupe);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 760px) { .row { grid-template-columns: 13rem 1fr; } }
-.row-meta { display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); }
-.row-meta .where { font-size: 0.85rem; }
-.row-body { max-width: 40rem; }
-.row h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+/* ---------- 03 Work: projects with their pieces ---------- */
 .org { color: var(--sea); font-weight: 400; font-size: 0.95rem; margin: 0.2rem 0 0.6rem; }
+/* Each project is a <details> dropdown */
+:root { interpolate-size: allow-keywords; }
+#work-list { border-bottom: 1px solid var(--taupe); }
+.project { border-top: 1px solid var(--taupe); }
+.project-head {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: 3rem 1fr auto; gap: 0 1.5rem; align-items: center;
+  padding: 2rem 0;
+}
+.project-head::-webkit-details-marker { display: none; }
+.project-head .num { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--oak); font-size: 1.3rem; align-self: start; padding-top: 0.1rem; }
+.project-title { display: grid; gap: 0.3rem; }
+.project-head .org { margin: 0; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; }
+.project-head h3 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); transition: color 0.2s ease; }
+.project-head:hover h3 { color: var(--sea); }
+.project-head .small-caps { color: var(--muted); }
+.project-head:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; }
 
-/* ---------- 04 Leadership columns ---------- */
+/* the + that turns into a – when open */
+.toggle {
+  position: relative; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid var(--taupe); transition: background 0.2s ease, border-color 0.2s ease;
+}
+.toggle::before, .toggle::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 0.9rem; height: 1px;
+  background: var(--ink); transform: translate(-50%, -50%); transition: transform 0.3s ease;
+}
+.toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.project[open] .toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.project-head:hover .toggle { border-color: var(--ink); }
+.project[open] .toggle { background: var(--sand); border-color: var(--sand); }
+
+/* smooth open/close where the browser supports it */
+.project::details-content {
+  block-size: 0; overflow: hidden;
+  transition: block-size 0.45s ease, content-visibility 0.45s allow-discrete;
+}
+.project[open]::details-content { block-size: auto; }
+
+.project-body { padding: 0 0 3rem 4.5rem; }
+@media (max-width: 640px) {
+  .project-head { grid-template-columns: 1fr auto; }
+  .project-head .num { display: none; }
+  .project-body { padding-left: 0; }
+}
+.project-body .intro { color: var(--muted); font-size: 0.97rem; max-width: 40rem; margin-bottom: 2rem; }
+
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.25rem 2rem; }
+.piece { display: grid; gap: 0.35rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1rem; }
+.piece.has-image { border-top: 0; padding-top: 0; }
+.piece-image {
+  background: var(--white); padding: 0.6rem; border: 1px solid var(--taupe);
+  box-shadow: 4px 8px 20px -12px rgba(80, 60, 40, 0.35);
+  aspect-ratio: 4 / 3; margin-bottom: 0.6rem;
+}
+.piece-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.piece-num { color: var(--oak); font-size: 0.8rem; }
+.piece h4 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 1.45rem; line-height: 1.15; }
+.piece p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.piece-link { color: var(--sea); text-decoration: none; margin-top: 0.4rem; }
+.piece-link:hover { color: var(--ink); }
+
+/* ---------- 04 Elsewhere columns ---------- */
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 3rem; }
 .col { border-top: 1px solid var(--ink); padding-top: 1.25rem; display: grid; align-content: start; gap: 0.35rem; }
 .col .num { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--oak); font-size: 1.3rem; }
